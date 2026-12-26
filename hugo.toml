@@ -1,0 +1,64 @@
+baseURL = "https://pawnai.org/"
+title = "PawnAI"
+languageCode = "en"
+defaultContentLanguage = "en"
+disableHugoGeneratorInject = true
+enableEmoji = false
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+
+[outputs]
+  home = ["HTML", "JSON"]
+  section = ["HTML"]
+  page = ["HTML"]
+
+[markup.highlight]
+  style = "monokai"
+  noClasses = true
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.goldmark.parser]
+  wrapStandAloneImageMarkdown = false
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+[params]
+  description = "PawnAI is probably the most advanced AI personal assistant, working from your own server: meetings, inbox, research, notes and voice, with your models and your data."
+  tagline = "Probably the most advanced AI personal assistant, working from your local server."
+
+# Bulma variables read by the theme's main.scss.
+[params.design]
+  isRadiusless = true
+[params.design.colors]
+  primary = "#5ce1ff"
+  link = "#5ce1ff"
+  dark = "#0b131b"
+
+[params.widgets.header]
+  isSpaced = false
+
+[[menus.main]]
+  name = "Features"
+  pageRef = "/features"
+  weight = 1
+[[menus.main]]
+  name = "Assistant"
+  pageRef = "/assistant"
+  weight = 2
+[[menus.main]]
+  name = "Guide"
+  pageRef = "/guide"
+  weight = 3
+[[menus.main]]
+  name = "SALLAMA"
+  pageRef = "/sallama"
+  weight = 5
+[[menus.main]]
+  name = "SALLM"
+  pageRef = "/sallm"
+  weight = 4
+[[menus.main]]
+  name = "Demo"
+  url = "/demo/"
+  weight = 6

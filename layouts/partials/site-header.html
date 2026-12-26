@@ -1,0 +1,37 @@
+<header class="header widget-header">
+  <nav class="navbar is-fixed-top" aria-label="Main">
+    <div class="container">
+      <div class="navbar-brand">
+        <a class="navbar-item brandmark" href="/">
+          {{ (resources.Get "images/pawn.svg").Content | safeHTML }}
+          <span class="brandmark__text">PAWN<b>//</b>AI</span>
+        </a>
+        <button type="button" class="navbar-burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="navbar-menu" id="nav">
+        <div class="navbar-start">
+          {{- $page := . }}
+          {{- range site.Menus.main }}
+          {{- $active := or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }}
+          {{- if and .Page (eq $page.Section .Page.Section) }}{{ $active = true }}{{ end }}
+          <a class="navbar-item{{ if $active }} is-active{{ end }}" href="{{ .URL }}"{{ if $active }} aria-current="true"{{ end }}>{{ .Name }}</a>
+          {{- end }}
+        </div>
+        <div class="navbar-end">
+          <div class="navbar-item">
+            <button type="button" class="button search-open" data-search-open>{{ partial "icon.html" "search" }}<span>Search</span><kbd>/</kbd></button>
+          </div>
+          <div class="navbar-item theme-toggle-item">
+            <button type="button" class="button theme-toggle" data-theme-toggle aria-label="Switch between dark and light">{{ partial "icon.html" "theme" }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<dialog class="searchbox" id="searchbox" aria-label="Search the site">
+  <form method="dialog"><input type="search" placeholder="Search features and guide" aria-label="Search" autocomplete="off"><button class="button" value="close">Esc</button></form>
+  <ul class="searchbox__hits"></ul>
+</dialog>

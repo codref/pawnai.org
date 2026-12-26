@@ -1,0 +1,93 @@
+<!-- theme mode begin: Auto / Dark / Light, same storage and classes as wc-quasar-theme -->
+<script>
+(function () {
+    var KEY = 'codref.theme';
+    // Each widget reads its own key on mount; keep them on the site's mode.
+    var WIDGET_KEYS = ['wc-pgp.theme', 'pasteref.theme'];
+    var WIDGET_TAGS = 'wc-pgp, pasteref-element';
+    var MODES = ['auto', 'dark', 'light'];
+    var LABELS = { auto: 'Auto', dark: 'Dark', light: 'Light' };
+    var ICONS = { auto: 'fa-adjust', dark: 'fa-moon', light: 'fa-sun' };
+    var query = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function read() {
+        try {
+            var value = localStorage.getItem(KEY);
+            return MODES.indexOf(value) >= 0 ? value : 'auto';
+        } catch (e) {
+            return 'auto';
+        }
+    }
+
+    function store(mode) {
+        try {
+            localStorage.setItem(KEY, mode);
+            WIDGET_KEYS.forEach(function (key) { localStorage.setItem(key, mode); });
+        } catch (e) {
+            // Private mode: the choice lasts for this page only.
+        }
+    }
+
+    function isDark(mode) {
+        if (mode === 'dark') return true;
+        if (mode === 'light') return false;
+        return query ? query.matches : true;
+    }
+
+    // Mirrors applyTheme() in wc-quasar-theme for widgets already on the page.
+    function syncWidgets(dark) {
+        document.querySelectorAll(WIDGET_TAGS).forEach(function (host) {
+            var root = host.shadowRoot && host.shadowRoot.querySelector('.codref-theme');
+            if (!root) return;
+            root.classList.toggle('body--dark', dark);
+            root.classList.toggle('body--light', !dark);
+            root.classList.toggle('q-dark', dark);
+        });
+    }
+
+    function syncToggles(mode) {
+        document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+            var next = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
+            var label = 'Theme: ' + LABELS[mode] + ' (switch to ' + LABELS[next] + ')';
+            button.setAttribute('aria-label', label);
+            button.setAttribute('title', label);
+            var icon = button.querySelector('[data-theme-icon]');
+            if (icon) icon.className = 'fas ' + ICONS[mode];
+            var text = button.querySelector('[data-theme-label]');
+            if (text) text.textContent = LABELS[mode];
+        });
+    }
+
+    function apply(mode) {
+        var dark = isDark(mode);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme-mode', mode);
+        syncWidgets(dark);
+        syncToggles(mode);
+    }
+
+    var mode = read();
+    store(mode);
+    apply(mode);
+
+    if (query) {
+        var onSystemChange = function () { if (mode === 'auto') apply(mode); };
+        if (query.addEventListener) query.addEventListener('change', onSystemChange);
+        else if (query.addListener) query.addListener(onSystemChange);
+    }
+
+    document.addEventListener('click', function (event) {
+        var button = event.target.closest && event.target.closest('[data-theme-toggle]');
+        if (!button) return;
+        event.preventDefault();
+        mode = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
+        store(mode);
+        apply(mode);
+    });
+
+    document.addEventListener('DOMContentLoaded', function () { apply(mode); });
+    // Widgets mount after their module scripts load.
+    window.addEventListener('load', function () { apply(mode); });
+})();
+</script>
+<!-- theme mode end -->

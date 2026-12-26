@@ -1,0 +1,2 @@
+<span class="keys">{{ range $i, $k := split (.Get 0) " " }}{{ if $i }} {{ end }}<kbd>{{ $k }}</kbd>{{ end }}</span>
+{{- /* strip newline */ -}}

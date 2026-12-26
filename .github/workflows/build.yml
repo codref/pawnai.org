@@ -1,0 +1,50 @@
+# Builds and checks the site. Runs on pull requests, and as the first half of
+# pages.yml and server.yml.
+name: Build
+
+on:
+  pull_request:
+  workflow_call:
+    inputs:
+      target:
+        description: What the build is for (pages or server)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/cache@v6
+        with:
+          path: resources/_gen
+          key: hugo-images-${{ hashFiles('assets/shots/**', 'assets/images/**') }}
+          restore-keys: hugo-images-
+      - run: npm ci
+      - name: Build
+        run: npx hugo --panicOnWarning --baseURL https://pawnai.org/
+      - name: Check links, files and outside requests
+        run: python3 tools/check.py public
+      - name: Check the size (GitHub Pages allows 1 GB)
+        run: |
+          du -sh public
+          test "$(du -sm public | cut -f1)" -lt 900
+      - if: inputs.target == 'pages'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - if: inputs.target == 'server'
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: public
+          retention-days: 7

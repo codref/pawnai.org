@@ -1,0 +1,45 @@
+{{ define "main" }}
+<section class="hero2"><div class="container">
+  <h1>Small models. <em>Long memory.</em> Real tools.<span>SALLM, the agent library at the heart of Pawn.</span></h1>
+  <p class="lead">Most agent libraries expect a very large model behind them. This one expects the model on your own machine: a short attention span, an accent when it calls tools, and no patience for a 50-page prompt.</p>
+  <p class="actions"><a class="button is-primary" href="/sallm/guide/first-steps/">Build your first agent</a><a class="button" href="/sallm/compared/">Compared with other libraries</a><a class="button" href="https://github.com/codref/sallm-agent">Source on GitHub</a></p>
+  <div class="hero2__dg">{{ partial "dg/turn.html" . }}</div>
+  <p class="small">One turn. Everything the agent knows is in files on your disk, and the receipt says what the model got to see.</p>
+</div></section>
+
+<section class="band"><div class="container">
+  <h2>The conversation grows. The prompt doesn't.</h2>
+  <p class="lead">A small model gets worse as its prompt fills up. SALLM keeps the last few exchanges, looks up older facts when they matter, and leaves the rest on the shelf.</p>
+  {{ partial "dg/growth.html" . }}
+  <dl class="numbers" style="margin-top:2.5rem">
+    <div><dt>2,397</dt><dd>tokens in the largest prompt, while the conversation grew to 5,084</dd></div>
+    <div><dt>10 of 10</dt><dd>facts from the first minutes still answered correctly at the end, in two sessions</dd></div>
+    <div><dt>6 styles</dt><dd>of writing a tool call understood, so the wrong accent doesn't end the job</dd></div>
+    <div><dt>MIT</dt><dd>licence. Read it, change it, build on it</dd></div>
+  </dl>
+  <p class="small">Measured in December 2026 with gemma4:e2b, one of the smallest Gemma models, on SALLAMA. Two scripted sessions of 30 turns; the chart shows the second. The conversation is estimated at four characters per token; the prompt is SALLM's own count, which it corrects with the numbers from the server. This is a demonstration, not a benchmark.</p>
+</div></section>
+
+<section class="band"><div class="container content fbody">{{ .Content }}</div></section>
+
+<section class="band"><div class="container">
+  <h2>Three layers, one machine</h2>
+  <p class="lead">Pawn is the assistant, SALLM does the thinking, and SALLAMA runs the models. Each works without the others. Together, SALLM tells the server which conversation is speaking, and learns how much text the model can take.</p>
+  {{ partial "dg/family.html" . }}
+</div></section>
+
+<section class="band"><div class="container">
+  <h2>Look closer</h2>
+  <div class="facts">
+    <div><h3><a href="/sallm/compared/">Compared with other libraries</a></h3><p>Pydantic AI, LangGraph, smolagents and the OpenAI Agents SDK are good at other things. Find out which one fits your project.</p></div>
+    <div><h3><a href="/sallm/guide/">The guide</a></h3><p>From the first five lines to your own tools, skills and tuned models.</p></div>
+    <div><h3><a href="/sallama/">SALLAMA</a></h3><p>The model server underneath, for when several programs share your graphics cards.</p></div>
+  </div>
+</div></section>
+
+<section class="band closing"><div class="container">
+  <h2>Give your small model a fair chance.</h2>
+  <p class="lead">It needs Python 3.12 and a model server such as SALLAMA or Ollama. Start with a calculator and a memory, and add from there.</p>
+  <p class="actions"><a class="button is-primary" href="/sallm/guide/first-steps/">Build your first agent</a><a class="button" href="https://pypi.org/project/sallm-agent/">Package on PyPI</a></p>
+</div></section>
+{{ end }}

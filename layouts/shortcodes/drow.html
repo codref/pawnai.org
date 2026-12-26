@@ -1,0 +1,3 @@
+{{- /* text beside a diagram; dg="name" flip="true" */ -}}
+<section class="frow{{ if .Get "flip" }} frow--flip{{ end }}"><div class="frow__text">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
+{{ partial (printf "dg/%s.html" (.Get "dg")) . }}</section>

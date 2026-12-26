@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article class="container page feature">
+  <header class="pagehead">
+    <div class="pagehead__icon">{{ partial "icon.html" .Params.icon }}</div>
+    <h1>{{ .Params.headline }}</h1>
+    <p class="lead">{{ .Description }}</p>
+    <p class="actions"><a class="button is-primary" href="{{ (site.GetPage (printf "/guide/%s" .Params.guide)).RelPermalink }}">Set it up</a><a class="button" href="{{ .Params.source }}">Source on GitHub</a></p>
+  </header>
+  {{- with .Params.hero }}{{ partial "shot.html" (dict "name" .name "alt" .alt "caption" .caption "eager" true "class" "shot--wide") }}{{ end }}
+  <div class="content fbody">{{ .Content }}</div>
+  <nav class="prevnext" aria-label="More about the assistant">
+    <a class="prevnext__a" href="/assistant/"><small>Back to</small>Pawn Assistant</a>
+    {{- range where .Parent.RegularPages "Path" "ne" .Path }}<a class="prevnext__a is-next" href="{{ .RelPermalink }}"><small>The other one</small>{{ .LinkTitle }}</a>{{ end }}
+  </nav>
+</article>
+{{ end }}

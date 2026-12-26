@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="container page compare">
+  <header class="pagehead">
+    <div class="pagehead__icon">{{ partial "icon.html" (.Params.icon | default "gpu") }}</div>
+    <h1>{{ .Params.headline | default .Title }}</h1>
+    <p class="lead">{{ .Description }}</p>
+    {{- with .Params.checked }}<p class="small">Checked against the public documentation on {{ . }}. These products change often; the sources are at the end.</p>{{ end }}
+  </header>
+  <div class="content">{{ .Content }}</div>
+  {{ $b := .Section }}{{ $n := cond (eq $b "sallama") "SALLAMA" "SALLM" }}<p class="actions"><a class="button is-primary" href="/{{ $b }}/guide/first-steps/">Set up {{ $n }}</a><a class="button" href="/{{ $b }}/">Back to {{ $n }}</a></p>
+</article>
+{{ end }}

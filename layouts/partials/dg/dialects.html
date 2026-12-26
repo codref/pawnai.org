@@ -1,0 +1,27 @@
+<div class="diagram-wrap"><svg class="diagram dg dg--small" viewBox="0 0 654 374" role="img" aria-labelledby="dg-dialects-t dg-dialects-d" font-size="15" fill="none">
+<title id="dg-dialects-t">Six ways to call a tool, one result</title><desc id="dg-dialects-d">Models write tool calls in different styles: a clean run block, XML, JSON, a block with the wrong ending, a bare command in tags, or Gemma&#x27;s own form. All become the same clean run block.</desc><defs><marker id="dg-dialects-l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="al" d="M0 0L8 4L0 8z"/></marker><marker id="dg-dialects-o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ao" d="M0 0L8 4L0 8z"/></marker></defs>
+<text class="k" x="20" y="26">WHAT MODELS WRITE</text>
+<text class="k" x="402" y="26">WHAT RUNS, AND IS REMEMBERED</text>
+<rect class="b" x="20" y="42" width="260" height="40"/>
+<text class="c" x="34" y="67">```run … ```</text>
+<path class="l" d="M280 62H320V197H398" marker-end="url(#dg-dialects-l)"/>
+<rect class="b" x="20" y="96" width="260" height="40"/>
+<text class="c" x="34" y="121">&lt;function=calc&gt;&lt;parameter=…</text>
+<path class="l" d="M280 116H320V197H398"/>
+<rect class="b" x="20" y="150" width="260" height="40"/>
+<text class="c" x="34" y="175">{&quot;name&quot;:&quot;calc&quot;,&quot;arguments&quot;:…</text>
+<path class="l" d="M280 170H320V197H398"/>
+<rect class="b" x="20" y="204" width="260" height="40"/>
+<text class="c" x="34" y="229">```run … &lt;/function&gt;</text>
+<path class="l" d="M280 224H320V197H398"/>
+<rect class="b" x="20" y="258" width="260" height="40"/>
+<text class="c" x="34" y="283">&lt;tool_call&gt;calc --expr…</text>
+<path class="l" d="M280 278H320V197H398"/>
+<rect class="b" x="20" y="312" width="260" height="40"/>
+<text class="c" x="34" y="337">&lt;|tool_call&gt;call:calc{…</text>
+<path class="l" d="M280 332H320V197H398"/>
+<rect class="n" x="402" y="145" width="232" height="104"/>
+<text class="c" x="420" y="175">```run</text>
+<text class="c" x="420" y="201">calc --expression &quot;2**8&quot;</text>
+<text class="c" x="420" y="227">```</text>
+</svg></div>

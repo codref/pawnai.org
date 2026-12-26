@@ -1,0 +1,9 @@
+[[groups]]
+name = "Start here"
+pages = ["first-steps", "connect", "models"]
+[[groups]]
+name = "Run it"
+pages = ["console", "priorities", "memory", "speech"]
+[[groups]]
+name = "Make it better"
+pages = ["where-time-goes", "better-models", "settings"]

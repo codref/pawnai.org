@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="container page">
+  <header class="pagehead"><h1>{{ .Title }}</h1><p class="lead">{{ .Description }}</p></header>
+  {{ partial "feature-grid.html" . }}
+  <div class="content prose">{{ .Content }}</div>
+</div>
+{{ end }}

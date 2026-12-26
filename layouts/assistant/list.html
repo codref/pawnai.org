@@ -1,0 +1,69 @@
+{{ define "main" }}
+<section class="hero2"><div class="container">
+  <h1>Pawn, <em>within earshot.</em><span>The assistant for Linux and Android.</span></h1>
+  <p class="lead">Pawn thinks on your server, and a server has no ears. The assistant is how it reaches you: a voice on your desk, a microphone in the meeting, a hand in your browser, and company on the way home.</p>
+  <p class="actions"><a class="button is-primary" href="/assistant/linux/">On Linux</a><a class="button is-primary" href="/assistant/android/">On Android</a><a class="button" href="/guide/voice/">Set it up</a></p>
+  <div class="duo">
+    {{ partial "shot.html" (dict "name" "assistant-conversation" "eager" true "sizes" "(min-width: 1240px) 900px, 94vw" "alt" "The assistant on a Linux desktop: a glowing orb that is speaking, with the question and the answer written beside it") }}
+    {{ partial "shot.html" (dict "name" "phone-console" "eager" true "class" "shot--phone" "alt" "The assistant on an Android phone: the same orb, listening, with a pasta timer below") }}
+  </div>
+</div></section>
+
+<section class="band"><div class="container">
+  <h2>What it brings into the room</h2>
+  <p class="lead">Everything Pawn does at your desk starts with something said, heard or seen. This is where it comes in.</p>
+  <div class="facts">
+    <div><h3>Talk</h3><p><em>What do I have to do today?</em> Ask, interrupt, change the subject. A conversation can go on without the wake word, and it is in your chats afterwards.</p></div>
+    <div><h3>Record</h3><p><em>Start recording.</em> Your server turns the meeting into a <a href="/features/meetings/">transcript with names</a>, decisions and promises.</p></div>
+    <div><h3>Catch</h3><p><em>Note: ask Theo about the spare gateway.</em> Saved the moment you say it, sorted later.</p></div>
+    <div><h3>Listen</h3><p><em>Play my latest article.</em> Your <a href="/features/player/">reading list retold</a>, podcasts, your own music, or the radio.</p></div>
+    <div><h3>Lend a hand</h3><p>Pawn opens its own tabs in your desktop browser, where you are already signed in. It asks before it clicks or types.</p></div>
+    <div><h3>Reach you</h3><p>A timer rings and a message is spoken on the device you used last, not on all of them.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="container split">
+  <div><h2>One assistant, two bodies</h2>
+  <p class="lead">Start on the laptop, pick up the phone and say <em>continue here</em>. The conversation moves with you.</p>
+  <p>They also look after each other. When the laptop needs access to your notes and meetings, it asks the phone, and you approve there with your fingerprint. The access ends by itself.</p></div>
+  {{ partial "shot.html" (dict "name" "assistants" "alt" "The Assistants page in Pawn: a desk computer and a phone, with their status" "caption" "Pawn's own view: which device is active, and what each one may do." "sizes" "(min-width: 1240px) 700px, 94vw") }}
+</div></section>
+
+<section class="band"><div class="container">
+  <h2>Between you and Pawn</h2>
+  <p class="lead">The wake word is recognised on the device. Simple commands are answered there and then. Only real questions travel to your server.</p>
+  {{ partial "dg/bridge.html" . }}
+</div></section>
+
+<section class="band"><div class="container">
+  <h2>Which one do you need?</h2>
+  <p class="lead">Both, ideally. They share a server and a memory, and each does something the other can't.</p>
+  <div class="versus" tabindex="0" role="region" aria-label="Linux and Android compared"><table>
+    <thead><tr><th></th><th>Linux</th><th>Android</th></tr></thead>
+    <tbody>
+    <tr><td>Best at</td><td>Long meetings, your desk, your browser</td><td>Everything away from the desk</td></tr>
+    <tr><td>Wake it with</td><td>A ready-made phrase, or your own after training. Hotkeys and typing work too</td><td>“Hey Pawn”, a tap, the assistant gesture, a tile or your headset's button</td></tr>
+    <tr><td>Records</td><td>The microphone, or microphone and computer sound together. Notes and screenshots along the way</td><td>The microphone, with notes along the way</td></tr>
+    <tr><td>Plays</td><td>Your library and web radio</td><td>Your library and web radio, with lock screen controls</td></tr>
+    <tr><td>Only here</td><td>Lending your browser, training the wake word</td><td>Hands-free talks through a headset, remembering where you parked, approving with a fingerprint</td></tr>
+    <tr><td>Without the server</td><td>Smaller models on the laptop take over simple commands</td><td>Timers, the clock and other exact commands keep working</td></tr>
+    </tbody></table></div>
+  <p class="actions"><a class="button is-primary" href="/assistant/linux/">See the Linux one</a><a class="button is-primary" href="/assistant/android/">See the Android one</a></p>
+</div></section>
+
+<section class="band"><div class="container">
+  <h2>A microphone deserves questions</h2>
+  <div class="facts">
+    <div><h3>Who is listening?</h3><p>Your device, for one phrase. What you say after it goes to your own server, not to ours. We don't have one.</p></div>
+    <div><h3>Who may ask?</h3><p>A voice alone can chat, take notes and play audio. Your notes and meetings stay locked until you approve, for a limited time.</p></div>
+    <div><h3>What is shared?</h3><p>Location, calls, messages and notifications are off. You switch on each one yourself, and switching it off also deletes what was stored.</p></div>
+    <div><h3>What about the others?</h3><p>Recording people needs their consent in many places. The assistant shows that it records, but asking them is up to you.</p></div>
+  </div>
+</div></section>
+
+<section class="band closing"><div class="container">
+  <h2>Give your pawn a voice.</h2>
+  <p class="lead">Both apps are young and need a Pawn server. You build them from source; there is nothing in an app store yet.</p>
+  <p class="actions"><a class="button is-primary" href="/guide/assistant-linux/">Set up Linux</a><a class="button is-primary" href="/guide/assistant-android/">Set up Android</a><a class="button" href="https://github.com/codref/pawnai-assistant">Linux on GitHub</a><a class="button" href="https://github.com/codref/pawnai-assistant-android">Android on GitHub</a></p>
+</div></section>
+{{ end }}

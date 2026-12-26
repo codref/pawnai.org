@@ -1,0 +1,165 @@
+// Codref cyberpunk tokens, kept in step with wc-quasar-theme
+// (wc/wc-quasar-theme/src/cyberpunk.css + hud.css, dark mode).
+// Dark is the default; <html data-theme="light"> (set by
+// partials/theme-mode.html) switches to the theme's .body--light values.
+// The --pawn-* names match the web components so page chrome and
+// shadow-DOM widgets read as one system.
+
+@font-face {
+    font-family: "Chakra Petch";
+    src: url("/fonts/chakra-petch-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Chakra Petch";
+    src: url("/fonts/chakra-petch-400-italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Chakra Petch";
+    src: url("/fonts/chakra-petch-600-normal.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Chakra Petch";
+    src: url("/fonts/chakra-petch-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("/fonts/jetbrains-mono-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("/fonts/jetbrains-mono-500.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("/fonts/jetbrains-mono-700.woff2") format("woff2");
+    font-weight: 600 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    /* Surfaces (theme: --pawn-bg, --pawn-card; Quasar dark / dark-page) */
+    --pawn-page: #070b10;
+    --pawn-bg: #070b10;
+    --pawn-card: #0b131b;
+    --pawn-panel: #0d141c;
+    --pawn-raised: #10202c;
+
+    /* Text */
+    --pawn-text: #e7f4fb;
+    --pawn-header-text: #e7f6ff;
+    --pawn-muted: rgba(180, 220, 235, 0.72);
+
+    /* Accents */
+    --pawn-neon: #5ce1ff;
+    --pawn-ink: #5ce1ff;
+    --pawn-hot: #ff4d9a;
+    --pawn-fill: #0c6a80;
+    --pawn-fill-hover: #0e7a93;
+    --pawn-on-fill: #ffffff;
+
+    /* Status text tones (theme --pawn-ok / warn / danger) */
+    --pawn-ok: #2ee6a6;
+    --pawn-warn: #ffb347;
+    --pawn-danger: #ff4d6d;
+
+    /* Status fills (Quasar brand positive / negative / warning) */
+    --pawn-positive: #0f9e74;
+    --pawn-negative: #d6245e;
+    --pawn-warning: #c77a00;
+
+    /* Lines and washes */
+    --pawn-border: rgba(92, 225, 255, 0.28);
+    --pawn-hover: rgba(92, 225, 255, 0.06);
+    --pawn-active: rgba(92, 225, 255, 0.14);
+    --pawn-code-bg: rgba(92, 225, 255, 0.08);
+    --pawn-selection: color-mix(in srgb, var(--pawn-hot) 45%, transparent);
+    --pawn-shadow: 0 0 0 1px var(--pawn-border), 0 0 18px rgba(92, 225, 255, 0.18);
+
+    /* Backdrop grid and scanlines */
+    --pawn-grid-line: rgba(92, 225, 255, 0.045);
+    --pawn-scanline: rgba(0, 0, 0, 0.03);
+    --pawn-title-glow: 0 0 12px color-mix(in srgb, var(--pawn-neon) 45%, transparent);
+    --pawn-backdrop: rgba(7, 11, 16, 0.72);
+
+    /* Code blocks keep the dark Monokai surface in both modes */
+    --pawn-code-block: #0b1118;
+    --pawn-code-block-text: #e7f4fb;
+
+    color-scheme: dark;
+
+    /* Type */
+    --pawn-font-ui: "Chakra Petch", system-ui, sans-serif;
+    --pawn-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --pawn-mono: var(--pawn-font-mono);
+
+    /* HUD geometry and glow (theme hud.css) */
+    --cp-cut: 12px;
+    --cp-cut-control: 8px;
+    --cp-glow: 0 0 10px color-mix(in srgb, var(--pawn-neon) 45%, transparent);
+    --cp-glow-hot: 0 0 10px color-mix(in srgb, var(--pawn-hot) 45%, transparent);
+    --pawn-grid: 28px;
+}
+
+// Light values from cyberpunk.css .codref-theme.body--light.
+:root[data-theme="light"] {
+    --pawn-page: #f7fbfc;
+    --pawn-bg: #f7fbfc;
+    --pawn-card: #ffffff;
+    --pawn-panel: #eef6f8;
+    --pawn-raised: #e3f0f4;
+
+    --pawn-text: #102028;
+    --pawn-header-text: #0a1a22;
+    --pawn-muted: rgba(7, 30, 40, 0.62);
+
+    --pawn-neon: #0c6a80;
+    --pawn-ink: #0c6a80;
+    --pawn-hot: #c2185b;
+    --pawn-fill: #0c6a80;
+    --pawn-fill-hover: #0a5869;
+
+    --pawn-ok: #0b7d5c;
+    --pawn-warn: #a35f00;
+    --pawn-danger: #c2185b;
+
+    --pawn-border: rgba(12, 106, 128, 0.35);
+    --pawn-hover: rgba(12, 106, 128, 0.06);
+    --pawn-active: rgba(12, 106, 128, 0.12);
+    --pawn-code-bg: rgba(12, 106, 128, 0.08);
+    --pawn-shadow: 0 0 0 1px var(--pawn-border), 0 6px 18px rgba(12, 106, 128, 0.14);
+
+    --pawn-grid-line: rgba(12, 106, 128, 0.06);
+    --pawn-scanline: transparent;
+    --pawn-title-glow: none;
+    --pawn-backdrop: rgba(16, 32, 40, 0.45);
+
+    --cp-glow: 0 0 8px color-mix(in srgb, var(--pawn-neon) 30%, transparent);
+    --cp-glow-hot: 0 0 8px color-mix(in srgb, var(--pawn-hot) 30%, transparent);
+
+    color-scheme: light;
+}

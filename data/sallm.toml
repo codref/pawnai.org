@@ -1,0 +1,9 @@
+[[groups]]
+name = "Start here"
+pages = ["first-steps", "tools", "control", "skills"]
+[[groups]]
+name = "Memory and prompts"
+pages = ["memory", "receipt", "long-texts"]
+[[groups]]
+name = "Make it yours"
+pages = ["models", "testing", "tuning", "watching", "reference"]

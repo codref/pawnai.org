@@ -1,0 +1,26 @@
+<div class="diagram-wrap"><svg class="diagram dg" viewBox="0 0 1100 345" role="img" aria-labelledby="dg-turn-t dg-turn-d" font-size="15" fill="none">
+<title id="dg-turn-t">One turn, step by step</title><desc id="dg-turn-d">The agent saves your words, sets a goal, looks up facts, packs a prompt within its budget, acts, and keeps new facts. Messages go to a SQLite notebook, a LanceDB index makes them searchable, and a receipt records what was sent.</desc><defs><marker id="dg-turn-l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="al" d="M0 0L8 4L0 8z"/></marker><marker id="dg-turn-o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ao" d="M0 0L8 4L0 8z"/></marker></defs>
+<rect class="b" x="20" y="50" width="158" height="90"/><text class="t" x="36" y="77">1 Save</text><text class="s" x="36" y="100">your words,</text><text class="s" x="36" y="119">unchanged</text>
+<rect class="b" x="200" y="50" width="158" height="90"/><text class="t" x="216" y="77">2 Aim</text><text class="s" x="216" y="100">goal, skill,</text><text class="s" x="216" y="119">what to look up</text>
+<text class="k" x="202" y="38">with several skills</text>
+<path class="l" d="M178 95H198" marker-end="url(#dg-turn-l)"/>
+<rect class="b" x="380" y="50" width="158" height="90"/><text class="t" x="396" y="77">3 Look up</text><text class="s" x="396" y="100">facts that fit</text><text class="s" x="396" y="119">the question</text>
+<text class="k" x="382" y="38">embedding</text>
+<path class="l" d="M358 95H378" marker-end="url(#dg-turn-l)"/>
+<rect class="n" x="560" y="50" width="158" height="90"/><text class="t" x="576" y="77">4 Pack</text><text class="s" x="576" y="100">a prompt within</text><text class="s" x="576" y="119">the budget</text>
+<path class="l" d="M538 95H558" marker-end="url(#dg-turn-l)"/>
+<rect class="n" x="740" y="50" width="158" height="90"/><text class="t" x="756" y="77">5 Act</text><text class="s" x="756" y="100">answer, or use</text><text class="s" x="756" y="119">tools and repeat</text>
+<text class="k" x="742" y="38">model call</text>
+<path class="l" d="M718 95H738" marker-end="url(#dg-turn-l)"/>
+<rect class="b" x="920" y="50" width="158" height="90"/><text class="t" x="936" y="77">6 Keep</text><text class="s" x="936" y="100">new facts, with</text><text class="s" x="936" y="119">their source</text>
+<text class="k" x="922" y="38">small model call</text>
+<path class="l" d="M898 95H918" marker-end="url(#dg-turn-l)"/>
+<rect class="b" x="20" y="250" width="338" height="76"/><text class="t" x="36" y="277">Notebook (SQLite)</text><text class="s" x="36" y="300">every message, goal and fact</text>
+<rect class="b" x="380" y="250" width="338" height="76"/><text class="t" x="396" y="277">Index (LanceDB)</text><text class="s" x="396" y="300">for searching; can be rebuilt</text>
+<rect class="h" x="740" y="250" width="338" height="76"/><text class="t" x="756" y="277">Receipt</text><text class="s" x="756" y="300">what was sent, what was left out</text>
+<path class="o" d="M99 140V248" marker-end="url(#dg-turn-o)"/>
+<path class="o" d="M480 250V142" marker-end="url(#dg-turn-o)"/>
+<path class="o" d="M639 140V195H909V248" marker-end="url(#dg-turn-o)"/>
+<path class="o" d="M999 140V215H690V248" marker-end="url(#dg-turn-o)"/>
+<path class="o" d="M690 215H300V248" marker-end="url(#dg-turn-o)"/>
+</svg></div>

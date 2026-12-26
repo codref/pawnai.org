@@ -1,0 +1,1 @@
+import{cn as e,nt as t}from"./install-quasar-zEOkvAA6.js";var n=t({name:`QSpace`,setup(){let t=e(`div`,{class:`q-space`});return()=>t}});export{n as t};

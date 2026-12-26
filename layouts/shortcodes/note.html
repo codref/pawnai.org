@@ -1,0 +1,2 @@
+{{- $k := .Get 0 | default "note" -}}{{- $l := dict "note" "Note" "tip" "Tip" "off" "Off by default" "limit" "Limit" "care" "Take care" -}}
+<aside class="callout callout--{{ $k }}"><strong>{{ index $l $k }}</strong><div>{{ .Inner | .Page.RenderString (dict "display" "block") }}</div></aside>

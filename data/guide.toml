@@ -1,0 +1,27 @@
+[[groups]]
+name = "Start here"
+pages = ["first-steps", "workspace", "search", "keyboard"]
+[[groups]]
+name = "Talk to Pawn"
+pages = ["chat", "models", "skills", "workflows"]
+[[groups]]
+name = "Meetings and people"
+pages = ["sessions", "speakers", "people", "about-me"]
+[[groups]]
+name = "Your day"
+pages = ["inbox", "day", "goals-and-ideas", "night-shift"]
+[[groups]]
+name = "Notes and thinking"
+pages = ["notes", "encrypted-notes", "annotations", "boards"]
+[[groups]]
+name = "Reading and listening"
+pages = ["library", "listen", "player"]
+[[groups]]
+name = "The web"
+pages = ["research", "pulses", "browser-tab", "companion", "trail"]
+[[groups]]
+name = "Devices and apps"
+pages = ["voice", "assistant-linux", "assistant-android", "matrix", "microsoft-365", "thunderbird"]
+[[groups]]
+name = "Running it"
+pages = ["sharing", "settings", "analytics", "schedules", "backups", "api", "faq"]

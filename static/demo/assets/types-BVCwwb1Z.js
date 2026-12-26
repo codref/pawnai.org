@@ -1,0 +1,1 @@
+var e=class extends Error{status;detail;constructor(e,t){super(`HTTP ${e}: ${t}`),this.status=e,this.detail=t,this.name=`HttpError`}};export{e as t};

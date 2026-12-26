@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{- $book := .Params.book | default "guide" }}{{ $base := cond (eq $book "guide") "/guide" (printf "/%s/guide" $book) }}
+<div class="container page guide">
+  {{ partial "guide-nav.html" . }}
+  <div class="guide__main">
+    <header class="pagehead"><h1>{{ .Title }}</h1><p class="lead">{{ .Description }}</p></header>
+    <div class="content prose">{{ .Content }}</div>
+    {{- range $g := (index site.Data $book).groups }}
+    <section class="gindex"><h2>{{ $g.name }}</h2><ul>{{ range $p := $g.pages }}{{ with site.GetPage (printf "%s/%s" $base $p) }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> <span>{{ .Description }}</span></li>{{ end }}{{ end }}</ul></section>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

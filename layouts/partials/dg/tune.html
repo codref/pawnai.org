@@ -1,0 +1,15 @@
+<div class="diagram-wrap"><svg class="diagram dg" viewBox="0 0 1100 295" role="img" aria-labelledby="dg-tune-t dg-tune-d" font-size="15" fill="none">
+<title id="dg-tune-t">Tuning a small model with a larger one</title><desc id="dg-tune-d">Your test questions are answered by the small model and scored. If mandatory ones fail, a stronger teacher model rewrites the instructions and the test runs again. The winner is saved as a profile.</desc><defs><marker id="dg-tune-l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="al" d="M0 0L8 4L0 8z"/></marker><marker id="dg-tune-o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ao" d="M0 0L8 4L0 8z"/></marker></defs>
+<rect class="b" x="20" y="40" width="200" height="90"/><text class="t" x="36" y="67">Test questions</text><text class="s" x="36" y="90">yours, in a file</text><text class="s" x="36" y="109">some mandatory</text>
+<rect class="b" x="290" y="40" width="220" height="90"/><text class="t" x="306" y="67">Small model</text><text class="s" x="306" y="90">answers all of them,</text><text class="s" x="306" y="109">with real tools</text>
+<rect class="n" x="580" y="40" width="200" height="90"/><text class="t" x="596" y="67">Score</text><text class="s" x="596" y="90">right, short, fast</text>
+<rect class="h" x="860" y="40" width="220" height="90"/><text class="t" x="876" y="67">Profile</text><text class="s" x="876" y="90">a JSON file</text><text class="s" x="876" y="109">that chat loads</text>
+<rect class="b" x="430" y="200" width="260" height="76"/><text class="t" x="446" y="227">Teacher model</text><text class="s" x="446" y="250">rewrites from the failures</text>
+<path class="l" d="M220 85H288" marker-end="url(#dg-tune-l)"/>
+<path class="l" d="M510 85H578" marker-end="url(#dg-tune-l)"/>
+<path class="l" d="M780 85H858" marker-end="url(#dg-tune-l)"/>
+<text class="k" x="786" y="74">all pass</text>
+<path class="o" d="M680 130V165H640V198" marker-end="url(#dg-tune-o)"/>
+<text class="k" x="694" y="170">some fail</text>
+<path class="o" d="M430 238H400V132" marker-end="url(#dg-tune-o)"/>
+</svg></div>

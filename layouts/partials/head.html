@@ -1,0 +1,38 @@
+{{- $title := cond .IsHome (printf "%s: %s" site.Title "probably the most advanced AI personal assistant") (printf "%s | %s" .Title site.Title) -}}
+{{- $description := .Description | default site.Params.description -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<script>
+  (function () {
+    try { var t = localStorage.getItem('pawnai.theme'); if (t === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+    document.documentElement.classList.add('js');
+  })();
+</script>
+<meta name="theme-color" content="#070b10">
+<link rel="icon" type="image/svg+xml" href="{{ (resources.Get "images/pawn.svg").RelPermalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with resources.Get (printf "images/social/%s.png" (.Params.social | default "home")) }}
+<meta property="og:image" content="{{ .Permalink }}">
+<meta property="og:image:width" content="{{ .Width }}">
+<meta property="og:image:height" content="{{ .Height }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- end }}
+<link rel="preload" href="/fonts/chakra-petch-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+{{- $css := slice }}
+{{- range slice "styles/main.scss" "styles/codref.scss" "styles/site.scss" }}
+  {{- $css = $css | append (resources.Get . | resources.ExecuteAsTemplate . $ | css.Sass (dict "transpiler" "dartsass" "silenceDeprecations" (slice "import" "global-builtin" "color-functions" "slash-div") "silenceDependencyDeprecations" true) | css.PostCSS) }}
+{{- end }}
+{{- $all := $css | resources.Concat "styles/all.css" }}
+{{- $js := resources.Get "scripts/site.js" }}
+{{- if hugo.IsProduction }}
+  {{- $all = $all | resources.Minify | resources.Fingerprint }}
+  {{- $js = $js | resources.Minify | resources.Fingerprint }}
+{{- end }}
+<link rel="stylesheet" href="{{ $all.RelPermalink }}">
+<script defer src="{{ $js.RelPermalink }}"></script>

@@ -1,0 +1,13 @@
+<div class="diagram-wrap"><svg class="diagram dg" viewBox="0 0 1100 240" role="img" aria-labelledby="dg-family-t dg-family-d" font-size="15" fill="none">
+<title id="dg-family-t">Three layers, one machine</title><desc id="dg-family-d">Pawn or your own program uses sallm-agent, which prepares every prompt. sallm-agent tells SALLAMA which conversation a request belongs to, and SALLAMA tells it how large the context is.</desc><defs><marker id="dg-family-l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="al" d="M0 0L8 4L0 8z"/></marker><marker id="dg-family-o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ao" d="M0 0L8 4L0 8z"/></marker></defs>
+<rect class="b" x="20" y="30" width="250" height="76"/><text class="t" x="36" y="57">Pawn</text><text class="s" x="36" y="80">meetings, inbox, library</text>
+<rect class="b" x="20" y="134" width="250" height="76"/><text class="t" x="36" y="161">Your program</text><text class="s" x="36" y="184">a few lines of Python</text>
+<rect class="n" x="420" y="64" width="260" height="114"/><text class="t" x="436" y="91">sallm-agent</text><text class="s" x="436" y="114">prompt, memory, skills,</text><text class="s" x="436" y="133">tools, limits</text>
+<rect class="b" x="830" y="64" width="250" height="114"/><text class="t" x="846" y="91">SALLAMA</text><text class="s" x="846" y="114">loads the models, shares</text><text class="s" x="846" y="133">the graphics cards</text>
+<path class="l" d="M270 68H345V100H418" marker-end="url(#dg-family-l)"/>
+<path class="l" d="M270 172H345V142H418" marker-end="url(#dg-family-l)"/>
+<path class="l" d="M680 104H828" marker-end="url(#dg-family-l)"/>
+<text class="k" x="690" y="94">conversation id</text>
+<path class="o" d="M830 146H682" marker-end="url(#dg-family-o)"/>
+<text class="k" x="690" y="168">context size</text>
+</svg></div>

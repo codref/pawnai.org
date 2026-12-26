@@ -1,0 +1,21 @@
+<footer class="footer widget-footer">
+  <div class="container foot">
+    <div class="foot__brand">
+      <span class="brandmark__text">PAWN<b>//</b>AI</span>
+      <p>{{ site.Params.tagline }}</p>
+    </div>
+    <nav aria-label="Features"><h2>Features</h2>
+      {{- range first 6 (where site.RegularPages "Section" "features").ByWeight }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+      <a href="/features/">All features</a>
+      <a href="/assistant/">Assistant for Linux and Android</a>
+    </nav>
+    <nav aria-label="Guide"><h2>Guide</h2>
+      {{- range first 6 (where site.RegularPages "Section" "guide").ByWeight }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+      <a href="/guide/">Whole guide</a>
+    </nav>
+    <nav aria-label="Under the hood"><h2>Under the hood</h2>
+      <a href="/sallm/">SALLM, the agent library</a><a href="/sallm/compared/">Compared with other libraries</a><a href="/sallm/guide/">SALLM guide</a><a href="/sallama/">SALLAMA, the model server</a><a href="/sallama/vs-ollama/">Compared with Ollama</a><a href="/sallama/local-or-cloud/">Local or cloud</a><a href="/sallama/guide/">SALLAMA guide</a>
+    </nav>
+    <p class="foot__legal">No trackers, no cookies, nothing loaded from anyone else. Screenshots show a fictional company; every name in them is invented. Other product names belong to their owners, who are not connected to this site. &copy; {{ now.Year }} pawnai.org</p>
+  </div>
+</footer>

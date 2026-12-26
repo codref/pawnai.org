@@ -1,0 +1,63 @@
+{{ define "main" }}
+<section class="hero2"><div class="container">
+  <h1><em>Probably</em> the most advanced AI personal assistant.<span>Working from your local server.</span></h1>
+  <p class="lead">Pawn writes down your meetings, keeps your promises on a list, reads the web while you sleep and answers in your own notes. It is self-proclaimed, but the screenshots are real.</p>
+  <p class="actions"><a class="button is-primary" href="/features/">See features</a><a class="button" href="/guide/">Read the guide</a><a class="button" href="/demo/">Try the demo</a></p>
+  {{ partial "shot.html" (dict "name" "home-workspace" "eager" true "class" "shot--wide" "sizes" "(min-width: 1240px) 1200px, 94vw" "alt" "The Pawn portal: folders on the left, a chat that answers a question about a late supplier from the meetings, and the notes on the right" "caption" "The portal in a browser. Nora, Fernlight and the greenhouse sensor are invented; everything Pawn wrote on this screen is its own output.") }}
+</div></section>
+
+<section class="band"><div class="container">
+  <h2>A day with Pawn</h2>
+  <p class="lead">Nora runs a small hardware company with a launch in March. This is one of her Thursdays.</p>
+  <div class="day">
+  {{- range site.Data.day.steps }}
+    <div class="day__step"><div><time>{{ .time }}</time><h3>{{ .title }}</h3><p>{{ .text | markdownify }}</p><p><a href="/features/{{ .feature }}/">{{ .link }}</a></p></div>
+    {{ partial "shot.html" (dict "name" .shot "alt" .alt "sizes" "(min-width: 1240px) 740px, 94vw") }}</div>
+  {{- end }}
+  </div>
+</div></section>
+
+<section class="band"><div class="container split">
+  <div><h2>And it comes with a voice</h2>
+  <p class="lead">The assistant for Linux and Android is Pawn's way out of the server room. Talk to it, let it record the meeting, have an article read to you, or lend it your browser for a minute.</p>
+  <p class="actions"><a class="button is-primary" href="/assistant/">Meet the assistant</a><a class="button" href="/assistant/linux/">Linux</a><a class="button" href="/assistant/android/">Android</a></p></div>
+  {{ partial "shot.html" (dict "name" "assistant-hud" "alt" "The assistant on a Linux desktop, a glowing orb, a running timer and a log of what was said" "sizes" "(min-width: 1240px) 700px, 94vw") }}
+</div></section>
+
+<section class="band"><div class="container">
+  <h2>Everything it does</h2>
+  <p class="lead">Fifteen parts of one program. Each has a page with screenshots, and a guide that explains how to use it.</p>
+  {{ partial "feature-grid.html" . }}
+</div></section>
+
+<section class="band"><div class="container">
+  <h2>Your server, your models, your data</h2>
+  <p class="lead">Pawn is a program you run, not an account you open. A desktop PC with a good graphics card is enough for all of it.</p>
+  {{ partial "diagram.html" . }}
+  <div class="facts">
+    <div><h3>Local models first</h3><p>Chat, transcription, speaker recognition and voices can all run on your own graphics card. Cloud models are optional: you add them, and you choose which one answers.</p></div>
+    <div><h3>Plain files</h3><p>Notes, transcripts and saved articles are Markdown in your own storage. Stop using Pawn tomorrow and you can still read all of it.</p></div>
+    <div><h3>It asks first</h3><p>Schedules, new skills and anything that sends or clicks on your behalf wait for your approval, unless you say otherwise.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="container">
+  <h2>At its heart: SALLM</h2>
+  <p class="lead">Pawn thinks with our own open-source agent library. It was made for small models on your own machine: it keeps every prompt short, looks up what it needs, and shows you what it sent.</p>
+  {{ partial "dg/family.html" . }}
+  <p class="actions" style="margin-top:2rem"><a class="button is-primary" href="/sallm/">Meet SALLM</a><a class="button" href="/sallm/compared/">Compared with other libraries</a></p>
+</div></section>
+
+<section class="band"><div class="container split">
+  <div><h2>The engine room has a name: SALLAMA</h2>
+  <p class="lead">Our own local-first model server. It decides which model sits on which graphics card, serves the urgent request first, and brings a conversation back with its memory intact.</p>
+  <p class="actions"><a class="button is-primary" href="/sallama/">Meet SALLAMA</a><a class="button" href="/sallama/vs-ollama/">Compared with Ollama</a><a class="button" href="/sallama/local-or-cloud/">Local or cloud?</a></p></div>
+  {{ partial "shot.html" (dict "name" "sallama-overview" "alt" "The SALLAMA console: two graphics cards, four loaded models and how busy each one is" "sizes" "(min-width: 1240px) 700px, 94vw") }}
+</div></section>
+
+<section class="band closing"><div class="container">
+  <h2>Move a pawn far enough and it becomes a queen.</h2>
+  <p class="lead">Click around the demo first. It runs in your browser with invented data and forgets everything when you reload.</p>
+  <p class="actions"><a class="button is-primary" href="/demo/">Try the demo</a><a class="button" href="/guide/">Read the guide</a></p>
+</div></section>
+{{ end }}

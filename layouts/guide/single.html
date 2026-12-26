@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{- $book := .Params.book | default "guide" }}{{ $base := cond (eq $book "guide") "/guide" (printf "/%s/guide" $book) }}
+<div class="container page guide">
+  {{ partial "guide-nav.html" . }}
+  <article class="guide__main">
+    <header class="pagehead"><h1>{{ .Title }}</h1><p class="lead">{{ .Description }}</p>
+    {{- if .Params.off }}<p class="offnote">Off by default. {{ .Params.off | markdownify }}</p>{{ end }}</header>
+    {{- if gt (len (findRE "<li>" .TableOfContents)) 2 }}<details class="toc" open><summary>On this page</summary>{{ .TableOfContents }}</details>{{ end }}
+    <div class="content prose">{{ .Content }}</div>
+    {{- $flat := slice }}{{ range (index site.Data $book).groups }}{{ range .pages }}{{ $flat = $flat | append . }}{{ end }}{{ end }}
+    {{- $at := -1 }}{{ range $i, $p := $flat }}{{ if eq $p $.File.ContentBaseName }}{{ $at = $i }}{{ end }}{{ end }}
+    {{- if lt $at 0 }}{{ errorf "%s is not listed in data/%s.toml" .File.Path $book }}{{ end }}
+    <nav class="prevnext" aria-label="Previous and next">
+      {{- if gt $at 0 }}{{ with site.GetPage (printf "%s/%s" $base (index $flat (sub $at 1))) }}<a class="prevnext__a" href="{{ .RelPermalink }}"><small>Previous</small>{{ .LinkTitle }}</a>{{ end }}{{ else }}<span></span>{{ end }}
+      {{- if lt (add $at 1) (len $flat) }}{{ with site.GetPage (printf "%s/%s" $base (index $flat (add $at 1))) }}<a class="prevnext__a is-next" href="{{ .RelPermalink }}"><small>Next</small>{{ .LinkTitle }}</a>{{ end }}{{ end }}
+    </nav>
+  </article>
+</div>
+{{ end }}

@@ -1,0 +1,5 @@
+{{- $out := slice -}}
+{{- range where site.RegularPages "Section" "in" (slice "features" "assistant" "guide" "sallama" "sallm") -}}
+{{- $out = $out | append (dict "t" .Title "u" .RelPermalink "k" .Section "d" (.Description | default "") "c" (.Plain | htmlUnescape | truncate 6000 "")) -}}
+{{- end -}}
+{{- $out | jsonify -}}

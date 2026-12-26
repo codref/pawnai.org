@@ -1,0 +1,53 @@
+[[steps]]
+time = "08:00"
+title = "The brief is already written"
+text = "Overnight Pawn read the week's meetings again. The morning note says what changed, what is due and which promise nobody has kept yet."
+feature = "night-shift"
+link = "Night shift and morning brief"
+shot = "morning-brief"
+alt = "The morning note: today's meetings, what is due and what changed overnight"
+
+[[steps]]
+time = "09:30"
+title = "The meeting writes itself down"
+text = "The recording becomes a transcript with names on every line. Decisions, promises and open questions come out as items, each with the sentence it came from."
+feature = "meetings"
+link = "Meetings and speakers"
+shot = "session-power-budget"
+alt = "A meeting transcript with Nora, Priya and Theo named on each line"
+
+[[steps]]
+time = "11:00"
+title = "The inbox holds only what needs Nora"
+text = "What others promised goes to a watch list. What is merely interesting is filed. The rest takes a few keystrokes."
+feature = "inbox"
+link = "Inbox and day"
+shot = "inbox-board"
+alt = "The inbox board with items grouped by meeting, today, this week and people to watch"
+
+[[steps]]
+time = "14:00"
+title = "The supplier problem gets a board"
+text = "The late enclosures, the second supplier and the launch date hang on one wall, tied with red string. Pawn proposes the links and says why."
+feature = "boards"
+link = "Boards and brainmap"
+shot = "brainmap-board"
+alt = "A cork board of cards about the enclosure delay, joined by red string"
+
+[[steps]]
+time = "18:30"
+title = "The long read is read to her"
+text = "Articles she saved are shortened, retold and spoken in a voice she picked, on the way home."
+feature = "player"
+link = "Player and podcasts"
+shot = "deck-player"
+alt = "The player with a queue of saved articles and podcasts"
+
+[[steps]]
+time = "23:00"
+title = "Pawn starts the night shift"
+text = "It checks old assumptions, notices two meetings that contradict each other and leaves the question for the morning."
+feature = "night-shift"
+link = "Night shift and morning brief"
+shot = "night-provocations"
+alt = "Questions Pawn raised overnight, each with the two quotes it compares"

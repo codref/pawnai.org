@@ -1,0 +1,16 @@
+<div class="diagram-wrap"><svg class="diagram" viewBox="0 0 1100 440" role="img" aria-labelledby="sgt sgd" font-size="15" fill="none">
+<title id="sgt">How SALLAMA is built</title><desc id="sgd">Pawn, Ollama programs, OpenAI programs and speech clients send requests to SALLAMA. It sorts them by priority, estimates memory and starts one process per model on the first graphics card, the second graphics card or the processor. Prompt caches of unloaded models wait in main memory.</desc>
+<style>.b{fill:var(--pawn-bg);stroke:var(--pawn-border)}.n{fill:var(--pawn-bg);stroke:var(--pawn-neon);stroke-width:1.5}.t{fill:var(--pawn-header-text);font-weight:700}.s{fill:var(--pawn-muted);font-size:13px}.l{stroke:var(--pawn-neon);stroke-width:1.5}.o{stroke:var(--pawn-hot);stroke-dasharray:6 5;stroke-width:1.5}.k{fill:var(--pawn-neon);font-size:13px}</style>
+<path d="M10 28V10h18M1072 10h18v18M1090 412v18h-18M28 430H10v-18" stroke="var(--pawn-hot)" stroke-width="2"/><rect x="10" y="10" width="1080" height="420" stroke="var(--pawn-border)"/><text x="30" y="38" class="k">YOUR COMPUTER</text>
+<g><rect class="b" x="40" y="65" width="220" height="66"/><text class="t" x="58" y="93">Pawn</text><text class="s" x="58" y="115">chat, night shift, voice</text></g>
+<g><rect class="b" x="40" y="153" width="220" height="66"/><text class="t" x="58" y="181">Ollama programs</text><text class="s" x="58" y="203">/api/*</text></g>
+<g><rect class="b" x="40" y="241" width="220" height="66"/><text class="t" x="58" y="269">OpenAI programs</text><text class="s" x="58" y="291">/v1/*</text></g>
+<g><rect class="b" x="40" y="329" width="220" height="66"/><text class="t" x="58" y="357">Speech</text><text class="s" x="58" y="379">/v1/audio/*</text></g>
+<path class="l" d="M260 98h50v264h-50M260 186h50M260 274h50M310 230h50"/>
+<rect class="n" x="360" y="105" width="290" height="250"/><text class="t" x="384" y="142" font-size="19">SALLAMA</text><text class="s" x="384" y="175">who is asking: 4 priorities</text><text class="s" x="384" y="200">will it fit: measured memory</text><text class="s" x="384" y="225">who makes room, who stays</text><text class="s" x="384" y="250">a slot for each conversation</text><text class="s" x="384" y="275">a stand-in when nothing fits</text><text class="s" x="384" y="300">metrics, history, tuning</text><text class="s" x="384" y="325">console: sallama top</text>
+<path class="l" d="M650 230h50M700 98v176M700 98h40M700 186h40M700 274h40"/><path class="o" d="M700 274v88h40"/>
+<g><rect class="b" x="740" y="65" width="320" height="66"/><text class="t" x="758" y="93">Graphics card 1</text><text class="s" x="758" y="115">chat models, one process each</text></g>
+<g><rect class="b" x="740" y="153" width="320" height="66"/><text class="t" x="758" y="181">Graphics card 2</text><text class="s" x="758" y="203">embeddings, speech, smaller models</text></g>
+<g><rect class="b" x="740" y="241" width="320" height="66"/><text class="t" x="758" y="269">Processor</text><text class="s" x="758" y="291">what may run without a card</text></g>
+<g><rect x="740" y="329" width="320" height="66" fill="var(--pawn-bg)" stroke="var(--pawn-hot)" stroke-dasharray="6 5"/><text class="t" x="758" y="357">Main memory</text><text class="s" x="758" y="379">parked conversations, warm models</text></g>
+</svg></div>

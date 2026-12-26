@@ -1,0 +1,5 @@
+<ul class="fgrid">
+{{- range (where site.RegularPages "Section" "features").ByWeight }}
+  <li><a href="{{ .RelPermalink }}">{{ partial "icon.html" .Params.icon }}<h3>{{ .LinkTitle }}</h3><p>{{ .Params.card }}</p></a></li>
+{{- end }}
+</ul>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ partial "head.html" . }}
+</head>
+<body class="has-navbar-fixed-top {{ block "bodyclass" . }}{{ end }}">
+  <a class="skip" href="#main">Skip to content</a>
+  {{ partial "site-header.html" . }}
+  <main id="main" class="main">{{ block "main" . }}{{ end }}</main>
+  {{ partial "site-footer.html" . }}
+</body>
+</html>

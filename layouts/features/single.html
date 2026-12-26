@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article class="container page feature">
+  <header class="pagehead">
+    <div class="pagehead__icon">{{ partial "icon.html" .Params.icon }}</div>
+    <h1>{{ .Params.headline | default .Title }}</h1>
+    <p class="lead">{{ .Description }}</p>
+    {{- with .Params.guide }}
+    <p class="actions">{{ range $i, $g := . }}{{ with site.GetPage (printf "/guide/%s" $g) }}<a class="button{{ if not $i }} is-primary{{ end }}" href="{{ .RelPermalink }}">Guide: {{ .LinkTitle }}</a>{{ else }}{{ errorf "%s: guide page %q not found" $.Path $g }}{{ end }}{{ end }}</p>
+    {{- end }}
+  </header>
+  {{- with .Params.hero }}{{ partial "shot.html" (dict "name" .name "alt" .alt "caption" .caption "eager" true "class" "shot--wide") }}{{ end }}
+  <div class="content fbody">{{ .Content }}</div>
+  <nav class="prevnext" aria-label="More features">
+    {{- $all := (where site.RegularPages "Section" "features").ByWeight }}
+    {{- with $all.Next . }}<a class="prevnext__a" href="{{ .RelPermalink }}"><small>Previous</small>{{ .LinkTitle }}</a>{{ else }}<span></span>{{ end }}
+    {{- with $all.Prev . }}<a class="prevnext__a is-next" href="{{ .RelPermalink }}"><small>Next</small>{{ .LinkTitle }}</a>{{ end }}
+  </nav>
+</article>
+{{ end }}

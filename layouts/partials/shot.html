@@ -1,0 +1,19 @@
+{{- /* dict: name, alt, caption, eager, class, page */ -}}
+{{- $img := resources.Get (printf "shots/%s.png" .name) -}}
+{{- if not .alt }}{{ errorf "shot %q has no alt text" .name }}{{ end -}}
+{{- if $img -}}
+{{- $w := $img.Width -}}
+{{- $full := $img.Process "webp q82" -}}
+{{- $set := slice -}}
+{{- range slice 640 1100 1700 }}{{ if lt . $w }}{{ $r := $img.Process (printf "resize %dx webp q80" .) }}{{ $set = $set | append (printf "%s %dw" $r.RelPermalink .) }}{{ end }}{{ end -}}
+{{- $set = $set | append (printf "%s %dw" $full.RelPermalink $w) -}}
+<figure class="shot {{ .class }}">
+  <a class="shot__frame" href="{{ $full.RelPermalink }}" data-zoom>
+    <img src="{{ $full.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ if in .class "shot--phone" }}300px{{ else }}{{ .sizes | default "(min-width: 1100px) 1000px, 94vw" }}{{ end }}" width="{{ div $w 2 }}" height="{{ div $img.Height 2 }}" alt="{{ .alt }}"{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}>
+  </a>
+  {{- with .caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>
+{{- else -}}
+{{- if hugo.IsProduction }}{{ errorf "missing screenshot %q" .name }}{{ end -}}
+<figure class="shot shot--todo {{ .class }}"><div class="shot__frame"><span>screenshot: {{ .name }}</span></div>{{ with .caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}</figure>
+{{- end -}}

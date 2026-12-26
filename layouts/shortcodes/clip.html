@@ -1,0 +1,4 @@
+{{- $n := .Get "name" -}}{{- $v := resources.Get (printf "clips/%s.webm" $n) -}}{{- $p := resources.Get (printf "clips/%s.png" $n) -}}
+{{- if $v }}
+<figure class="shot"><div class="shot__frame"><video controls muted loop playsinline preload="none"{{ with $p }} poster="{{ (.Process "webp q80").RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"{{ end }} aria-label="{{ .Get "alt" }}"><source src="{{ $v.RelPermalink }}" type="video/webm"></video></div>{{ with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}</figure>
+{{- else }}{{ if hugo.IsProduction }}{{ errorf "missing clip %q" $n }}{{ end }}<figure class="shot shot--todo"><div class="shot__frame"><span>clip: {{ $n }}</span></div></figure>{{ end }}

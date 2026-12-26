@@ -1,0 +1,212 @@
+[
+ {
+  "kind": "fact",
+  "full": 392,
+  "sent": 385,
+  "omitted": 0,
+  "hits": 0
+ },
+ {
+  "kind": "fact",
+  "full": 419,
+  "sent": 414,
+  "omitted": 0,
+  "hits": 0
+ },
+ {
+  "kind": "fact",
+  "full": 445,
+  "sent": 444,
+  "omitted": 0,
+  "hits": 0
+ },
+ {
+  "kind": "fact",
+  "full": 467,
+  "sent": 472,
+  "omitted": 0,
+  "hits": 0
+ },
+ {
+  "kind": "fact",
+  "full": 495,
+  "sent": 501,
+  "omitted": 0,
+  "hits": 0
+ },
+ {
+  "kind": "filler",
+  "full": 738,
+  "sent": 543,
+  "omitted": 0,
+  "hits": 0
+ },
+ {
+  "kind": "filler",
+  "full": 985,
+  "sent": 789,
+  "omitted": 0,
+  "hits": 0
+ },
+ {
+  "kind": "filler",
+  "full": 1229,
+  "sent": 1040,
+  "omitted": 0,
+  "hits": 0
+ },
+ {
+  "kind": "filler",
+  "full": 1462,
+  "sent": 1288,
+  "omitted": 0,
+  "hits": 0
+ },
+ {
+  "kind": "filler",
+  "full": 1713,
+  "sent": 1526,
+  "omitted": 0,
+  "hits": 0
+ },
+ {
+  "kind": "filler",
+  "full": 1959,
+  "sent": 1829,
+  "omitted": 0,
+  "hits": 1
+ },
+ {
+  "kind": "filler",
+  "full": 2181,
+  "sent": 2074,
+  "omitted": 0,
+  "hits": 1
+ },
+ {
+  "kind": "filler",
+  "full": 2422,
+  "sent": 1773,
+  "omitted": 14,
+  "hits": 3
+ },
+ {
+  "kind": "filler",
+  "full": 2653,
+  "sent": 1977,
+  "omitted": 14,
+  "hits": 2
+ },
+ {
+  "kind": "filler",
+  "full": 2869,
+  "sent": 2212,
+  "omitted": 14,
+  "hits": 2
+ },
+ {
+  "kind": "filler",
+  "full": 3099,
+  "sent": 2274,
+  "omitted": 17,
+  "hits": 4
+ },
+ {
+  "kind": "filler",
+  "full": 3345,
+  "sent": 1985,
+  "omitted": 20,
+  "hits": 3
+ },
+ {
+  "kind": "filler",
+  "full": 3556,
+  "sent": 2298,
+  "omitted": 20,
+  "hits": 4
+ },
+ {
+  "kind": "filler",
+  "full": 3783,
+  "sent": 2033,
+  "omitted": 24,
+  "hits": 4
+ },
+ {
+  "kind": "filler",
+  "full": 3986,
+  "sent": 2262,
+  "omitted": 24,
+  "hits": 4
+ },
+ {
+  "kind": "filler",
+  "full": 4187,
+  "sent": 1988,
+  "omitted": 28,
+  "hits": 4
+ },
+ {
+  "kind": "filler",
+  "full": 4381,
+  "sent": 2194,
+  "omitted": 28,
+  "hits": 4
+ },
+ {
+  "kind": "filler",
+  "full": 4589,
+  "sent": 2397,
+  "omitted": 28,
+  "hits": 4
+ },
+ {
+  "kind": "filler",
+  "full": 4782,
+  "sent": 2152,
+  "omitted": 32,
+  "hits": 4
+ },
+ {
+  "kind": "filler",
+  "full": 4992,
+  "sent": 2347,
+  "omitted": 32,
+  "hits": 4
+ },
+ {
+  "kind": "recall",
+  "full": 5009,
+  "sent": 2035,
+  "omitted": 36,
+  "hits": 4
+ },
+ {
+  "kind": "recall",
+  "full": 5026,
+  "sent": 2077,
+  "omitted": 36,
+  "hits": 4
+ },
+ {
+  "kind": "recall",
+  "full": 5046,
+  "sent": 2079,
+  "omitted": 36,
+  "hits": 4
+ },
+ {
+  "kind": "recall",
+  "full": 5061,
+  "sent": 2136,
+  "omitted": 36,
+  "hits": 4
+ },
+ {
+  "kind": "recall",
+  "full": 5084,
+  "sent": 2122,
+  "omitted": 36,
+  "hits": 4
+ }
+]

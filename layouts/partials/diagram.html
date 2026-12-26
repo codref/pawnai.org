@@ -1,0 +1,17 @@
+<div class="diagram-wrap"><svg class="diagram" viewBox="0 0 1100 440" role="img" aria-labelledby="dgt dgd" font-size="15" fill="none">
+<title id="dgt">What runs where</title><desc id="dgd">Browsers, phones, desktops and recorders talk to the Pawn server on your machine. The server uses a PostgreSQL database, your notes in object storage, and local models. A cloud model is an optional extra outside your network.</desc>
+<style>.b{fill:var(--pawn-bg);stroke:var(--pawn-border)}.n{fill:var(--pawn-bg);stroke:var(--pawn-neon);stroke-width:1.5}.t{fill:var(--pawn-header-text);font-weight:700}.s{fill:var(--pawn-muted);font-size:13px}.l{stroke:var(--pawn-neon);stroke-width:1.5}.o{stroke:var(--pawn-hot);stroke-dasharray:6 5;stroke-width:1.5}.k{fill:var(--pawn-neon);font-size:13px}</style>
+<path d="M10 28V10h18M842 10h18v18M860 412v18h-18M28 430H10v-18" stroke="var(--pawn-hot)" stroke-width="2"/><rect x="10" y="10" width="850" height="420" stroke="var(--pawn-border)"/><text x="30" y="38" class="k">YOUR NETWORK</text>
+<g><rect class="b" x="40" y="65" width="200" height="66"/><text class="t" x="58" y="93">Browser portal</text><text class="s" x="58" y="115">desktop and phone</text></g>
+<g><rect class="b" x="40" y="153" width="200" height="66"/><text class="t" x="58" y="181">Voice assistants</text><text class="s" x="58" y="203">Linux and Android</text></g>
+<g><rect class="b" x="40" y="241" width="200" height="66"/><text class="t" x="58" y="269">Browser companion</text><text class="s" x="58" y="291">Chrome, Edge, Firefox</text></g>
+<g><rect class="b" x="40" y="329" width="200" height="66"/><text class="t" x="58" y="357">Meeting audio</text><text class="s" x="58" y="379">recorder or files</text></g>
+<path class="l" d="M240 98h50v264h-50M240 186h50M240 274h50M290 230h50"/>
+<rect class="n" x="340" y="105" width="220" height="250"/><text class="t" x="362" y="142" font-size="19">Pawn server</text><text class="s" x="362" y="175">agent and skills</text><text class="s" x="362" y="200">meetings and speakers</text><text class="s" x="362" y="225">inbox and night shift</text><text class="s" x="362" y="250">scheduler and pulses</text><text class="s" x="362" y="275">its own web browser</text><text class="s" x="362" y="300">OpenAI-compatible API</text><text class="s" x="362" y="325">encrypted-note storage</text>
+<path class="l" d="M560 230h45M605 98v264M605 98h35M605 186h35M605 274h35M605 362h35"/>
+<g><rect class="b" x="640" y="65" width="200" height="66"/><text class="t" x="658" y="93">Local models</text><text class="s" x="658" y="115">chat, speech, voices</text></g>
+<g><rect class="b" x="640" y="153" width="200" height="66"/><text class="t" x="658" y="181">PostgreSQL</text><text class="s" x="658" y="203">transcripts and items</text></g>
+<g><rect class="b" x="640" y="241" width="200" height="66"/><text class="t" x="658" y="269">Your vault</text><text class="s" x="658" y="291">plain Markdown files</text></g>
+<g><rect class="b" x="640" y="329" width="200" height="66"/><text class="t" x="658" y="357">Backups</text><text class="s" x="658" y="379">one archive per run</text></g>
+<path class="o" d="M840 98h70"/><rect x="910" y="65" width="180" height="66" fill="var(--pawn-bg)" stroke="var(--pawn-hot)" stroke-dasharray="6 5"/><text class="t" x="926" y="93">Cloud model</text><text class="s" x="926" y="115">only if you add one</text>
+</svg></div>

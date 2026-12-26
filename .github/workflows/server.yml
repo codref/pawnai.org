@@ -1,0 +1,47 @@
+# Optional: copies the site to your own web server. Started by hand only.
+# The copy deletes what is not part of this site, so the SSH key must open a
+# folder that belongs to pawnai.org alone. See DEPLOY.md.
+name: Publish to own server
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: server
+  cancel-in-progress: false
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    with:
+      target: server
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: server
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: public
+      - name: Copy the site
+        env:
+          HOST: ${{ vars.DEPLOY_HOST }}
+          LOGIN: ${{ vars.DEPLOY_USER }}
+          PORT: ${{ vars.DEPLOY_PORT || '22' }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          for name in HOST LOGIN SSH_KEY KNOWN_HOSTS; do
+            test -n "${!name}" || { echo "::error::$name is not set, see DEPLOY.md"; exit 1; }
+          done
+          test -s public/index.html
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -rtz --delete-after --chmod=D755,F644 \
+            -e "ssh -i ~/.ssh/deploy -p $PORT -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            public/ "$LOGIN@$HOST:./"

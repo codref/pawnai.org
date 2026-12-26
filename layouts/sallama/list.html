@@ -1,0 +1,43 @@
+{{ define "main" }}
+<section class="hero2"><div class="container">
+  <h1>Every model on your machine. <em>One boss.</em><span>SALLAMA, the local-first model server.</span></h1>
+  <p class="lead">Chat, embeddings, transcription and voices all want the same graphics card. SALLAMA decides who gets it, who waits and who makes room, and nothing you type leaves your computer to get an answer.</p>
+  <p class="actions"><a class="button is-primary" href="/sallama/guide/first-steps/">Set it up</a><a class="button" href="/sallama/vs-ollama/">Compared with Ollama</a><a class="button" href="/sallama/local-or-cloud/">Local or cloud?</a></p>
+  {{ partial "shot.html" (dict "name" "sallama-overview" "eager" true "class" "shot--wide" "sizes" "(min-width: 1240px) 1200px, 94vw" "alt" "The SALLAMA console: memory of two graphics cards, and four models with their priority, queue, speed and how much of each conversation was reused" "caption" "The console at work. The clients are invented; the numbers are measured. Memory marked as other processes belongs to other programs on the same machine.") }}
+</div></section>
+
+<section class="band"><div class="container">
+  <h2>Measured, not promised</h2>
+  <p class="lead">SALLAMA was built because two graphics cards and a dozen background jobs kept getting in each other's way. These numbers come from that machine.</p>
+  <dl class="numbers">
+    <div><dt>99.7%</dt><dd>of a 12,000-token conversation still in memory after its model was unloaded and loaded again</dd></div>
+    <div><dt>152 → 46</dt><dd>model loads when 2.6 days of real requests were replayed, first as recorded with Ollama, then under SALLAMA's scheduler with the embedding model pinned</dd></div>
+    <div><dt>32k → 131k</dt><dd>context that grew during a conversation, and still recalled its first fact</dd></div>
+    <div><dt>1.5×</dt><dd>faster writing with gemma4:26b, by letting its small draft model guess ahead</dd></div>
+  </dl>
+  <p class="small">December 2026, on an RTX 5070 Ti and an RTX 5060 Ti with 16 GB each. The replay is a simulation of the scheduler, and Ollama ran with its default settings. Your hardware and habits will give other numbers.</p>
+</div></section>
+
+<section class="band"><div class="container content fbody">{{ .Content }}</div></section>
+
+<section class="band"><div class="container">
+  <h2>What sits where</h2>
+  <p class="lead">Programs talk to one address. SALLAMA starts a separate process for each model, so memory really comes back when one is unloaded.</p>
+  {{ partial "diagram-sallama.html" . }}
+</div></section>
+
+<section class="band"><div class="container">
+  <h2>Compare, then decide</h2>
+  <div class="facts">
+    <div><h3><a href="/sallama/vs-ollama/">SALLAMA and Ollama</a></h3><p>Ollama is the easiest way to run one model. SALLAMA is for when several programs share your cards. The page also says when to choose Ollama.</p></div>
+    <div><h3><a href="/sallama/local-or-cloud/">Your machine or somebody else's</a></h3><p>What OpenRouter and the big providers say they keep, for how long, and what happens on the day they retire your model.</p></div>
+    <div><h3><a href="/sallama/guide/">The guide</a></h3><p>From the first model to priorities, speech and tuning, one task per page.</p></div>
+  </div>
+</div></section>
+
+<section class="band closing"><div class="container">
+  <h2>Your cards. Your queue. Your words.</h2>
+  <p class="lead">SALLAMA runs on Linux with NVIDIA cards. It is young, and tuned on one workstation. Programs made for Ollama or OpenAI can talk to it without changes.</p>
+  <p class="actions"><a class="button is-primary" href="/sallama/guide/first-steps/">Set it up</a><a class="button" href="/sallama/guide/">Read the guide</a></p>
+</div></section>
+{{ end }}
